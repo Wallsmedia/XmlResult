@@ -37,21 +37,30 @@ Specifies an action parameter or property that should be bound with using the HT
 
 ### Example of using in the application:
 
-Startup.cs
+Program.cs
 
 ```
-public void ConfigureServices(IServiceCollection services)
+var builder = WebApplication.CreateBuilder(args);
+
+// "AddXmlFormaterExtensions()" initialize the Asp .Net Core MVC to use of XmlResult and FromXmlBody:
+//  - It adds the XmlSerializer and DataContractSerializer formatters to MVC.
+//  - It adds the XmlResult and FromXmlBody Extension to MVC.
+builder.Services.AddControllers().AddXmlFormaterExtensions();
+
+// or builder.Services.AddControllers().AddXmlFormaterExtensions().AddNewtonsoftJson();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
 {
-    // Add framework services.
-
-    // "AddXmlFormaterExtensions()" initialize the Asp .Net Core MVC to use of XmlResult and FromXmlBody:
-    //  - It adds the XmlSerializer and DataContractSerializer formatters to MVC.
-    //  - It adds the XmlResult and FromXmlBody Extension to MVC.
-
-    services.AddMvc().AddXmlFormaterExtensions(); 
-
-    // or services.AddControllers().AddXmlFormaterExtensions().AddNewtonsoftJson();
+    app.UseDeveloperExceptionPage();
 }
+
+app.UseHttpsRedirection();
+
+app.MapControllers();
+
+app.Run();
 ```
 
 XmlExtController.cs(Example): 
