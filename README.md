@@ -1,5 +1,7 @@
 ### ASP.NET Core MVC Xml formatter extensions
 
+**Version 11.x.x** : supports only NetCore 11.0 
+
 **Version 10.x.x** : supports only NetCore 10.0 
 
 **Version 9.x.x** : supports only NetCore 9.0 

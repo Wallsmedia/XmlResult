@@ -6,10 +6,17 @@ using System;
 namespace Microsoft.AspNetCore.Mvc.Formatters.Xml.Extensions;
 
 /// <summary>
-/// Defines the type selector of the serializer
+/// Selects the XML serializer used to read or write XML content.
 /// </summary>
 public enum XmlSerializerType
 {
+    /// <summary>
+    /// Uses <see cref="System.Xml.Serialization.XmlSerializer"/> (the default).
+    /// </summary>
     XmlSerializer = 0,
+
+    /// <summary>
+    /// Uses <see cref="System.Runtime.Serialization.DataContractSerializer"/>.
+    /// </summary>
     DataContractSerializer = 1
 }

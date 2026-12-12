@@ -9,13 +9,13 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
-/// Extension methods for adding Xml formatters to MVC.
+/// Extension methods for adding the XML formatter extensions to <see cref="IMvcCoreBuilder"/>.
 /// </summary>
 public static class MvcXmlMvcCoreBuilderExtensions
 {
     /// <summary>
-    /// Adds the XmlSerializer and DataContractSerializer formatters to MVC.
-    /// Adds the XmlResult and FromXmlBody Extension to MVC.
+    /// Adds the XmlSerializer and DataContractSerializer formatters to MVC and registers the
+    /// services required by <c>XmlResult</c> and <c>FromXmlBodyAttribute</c>.
     /// </summary>
     /// <param name="builder">The <see cref="IMvcCoreBuilder"/>.</param>
     /// <returns>The <see cref="IMvcCoreBuilder"/>.</returns>

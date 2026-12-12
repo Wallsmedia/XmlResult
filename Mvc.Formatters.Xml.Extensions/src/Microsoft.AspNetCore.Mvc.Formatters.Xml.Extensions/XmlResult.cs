@@ -12,47 +12,50 @@ using Microsoft.Extensions.Logging;
 namespace Microsoft.AspNetCore.Mvc.Formatters.Xml.Extensions;
 
 /// <summary>
-/// An action result which formats the given object as Xml.
+/// An action result which formats the given object as XML using the serializer selected by
+/// <see cref="XmlSerializerType"/>.
 /// </summary>
 public class XmlResult : ActionResult {
     /// <summary>
     /// Creates a new <see cref="XmlResult"/> with the given <paramref name="value"/>.
-    /// Requires the Xml DataContractSerializer formatters or/and the Xml Serializer formatters to be add to MVC.
+    /// Requires the XmlSerializer and/or DataContractSerializer formatters to be added to MVC.
     /// </summary>
-    /// <param name="value">The value to format as xml.</param>
+    /// <param name="value">The value to format as XML.</param>
     public XmlResult(object value) {
         Value = value;
     }
 
     /// <summary>
     /// Creates a new <see cref="XmlResult"/> with the given <paramref name="value"/>.
-    /// Requires the Xml DataContractSerializer formatters or/and the Xml Serializer formatters to be add to MVC.
+    /// Requires the XmlSerializer and/or DataContractSerializer formatters to be added to MVC.
     /// </summary>
-    /// <param name="value">The value to format as Xml.</param>
+    /// <param name="value">The value to format as XML.</param>
     /// <param name="serializerSettings">The <see cref="XmlWriterSettings"/> to be used by
     /// the formatter.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="serializerSettings"/> is <see langword="null"/>.</exception>
     public XmlResult(object value, XmlWriterSettings serializerSettings) {
         Value = value;
         XmlSerializerSettings = serializerSettings ?? throw new ArgumentNullException(nameof(serializerSettings));
     }
 
     /// <summary>
-    /// Gets or sets the type of used xml serializer.
+    /// Gets or sets the XML serializer used to format <see cref="Value"/>.
+    /// Defaults to <see cref="Extensions.XmlSerializerType.XmlSerializer"/>.
     /// </summary>
     public XmlSerializerType XmlSerializerType { get; set; }
 
     /// <summary>
-    /// Gets or sets the <see cref="Net.Http.Headers.MediaTypeHeaderValue"/> representing the Content-Type header of the response.
+    /// Gets or sets the Content-Type header value of the response.
     /// </summary>
     public string? ContentType { get; set; }
 
     /// <summary>
-    /// Gets or sets the <see cref="XmlWriterSettings"/>.
+    /// Gets or sets the <see cref="XmlWriterSettings"/> used when writing the XML response.
     /// </summary>
     public XmlWriterSettings? XmlSerializerSettings { get; set; }
 
     /// <summary>
-    /// Gets or sets the HTTP status code.
+    /// Gets or sets the HTTP status code of the response. When <see langword="null"/>, the status code is left unchanged.
     /// </summary>
     public int? StatusCode { get; set; }
 
@@ -85,7 +88,7 @@ public class XmlResult : ActionResult {
         if (executor == null) {
             var loggerFactory = services.GetRequiredService<ILoggerFactory>();
             var logger = loggerFactory.CreateLogger<XmlResult>();
-            // No formatter supports this.
+            // The executor was not registered, so the XML formatters were not added to MVC.
             logger.NoExecutor(XmlSerializerType.ToString());
             context.HttpContext.Response.StatusCode = StatusCodes.Status406NotAcceptable;
 #if DEBUG

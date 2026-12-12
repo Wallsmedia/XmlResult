@@ -8,8 +8,9 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
 namespace Microsoft.AspNetCore.Mvc.Formatters.Xml.Extensions
 {
     /// <summary>
-    /// Specifies an action parameter or property that should be bound with using the HTTP request Xml body.
-    /// Requires the Xml DataContractSerializer formatters or/and the Xml Serializer formatters to be add to MVC.
+    /// Specifies that an action parameter or property is bound from the XML HTTP request body.
+    /// Requires the XmlSerializer and/or DataContractSerializer formatters to be added to MVC,
+    /// for example with <c>AddXmlFormaterExtensions()</c>.
     /// </summary>
     [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Property, AllowMultiple = false, Inherited = true)]
     public class FromXmlBodyAttribute : Attribute, IBinderTypeProviderMetadata
@@ -17,20 +18,26 @@ namespace Microsoft.AspNetCore.Mvc.Formatters.Xml.Extensions
         /// <inheritdoc />
         public BindingSource BindingSource => BindingSource.Body;
 
-        /// Gets the proper type of the Xml binder provider
-        /// <inheritdoc />
-        ///<remarks> Requires the Xml DataContractSerializer formatters or/and the Xml Serializer formatters to be add to MVC.</remarks>
+        /// <summary>
+        /// Gets the model binder type selected by <see cref="XmlSerializerType"/> and <see cref="UseXmlBinderOnly"/>.
+        /// </summary>
+        /// <remarks>
+        /// Requires the XmlSerializer and/or DataContractSerializer formatters to be added to MVC.
+        /// </remarks>
         public Type BinderType => UseXmlBinderOnly ?
                                     (XmlSerializerType == XmlSerializerType.DataContractSerializer ? typeof(DcXmlBodyModelBinderOnly) : typeof(XmlBodyModelBinderOnly)) :
                                     (XmlSerializerType == XmlSerializerType.DataContractSerializer ? typeof(DcXmlBodyModelBinder) : typeof(XmlBodyModelBinder));
 
         /// <summary>
-        /// Gets or sets the flag that selects a Data Contract Xml input formatter.
+        /// Gets or sets the serializer used to read the request body.
+        /// Defaults to <see cref="Extensions.XmlSerializerType.XmlSerializer"/>.
         /// </summary>
         public XmlSerializerType XmlSerializerType { get; set; }
 
         /// <summary>
-        /// Gets or sets the flag that limits an input formatter to  Xml  or Data Contract Xml <see cref="XmlSerializerType"/>.
+        /// Gets or sets a value indicating whether only the input formatter selected by <see cref="XmlSerializerType"/>
+        /// is used. When <see langword="false"/>, that formatter is tried first and the other configured
+        /// input formatters remain available as fallbacks.
         /// </summary>
         public bool UseXmlBinderOnly { get; set; }
 
